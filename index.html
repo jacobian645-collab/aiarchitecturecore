@@ -272,6 +272,23 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 
 /* Inside layer 1 (Day 8) */
 #experience td:first-child { white-space: normal; min-width: 150px; }
+/* Trend watch: hybrid attention (Day 16) */
+#hybrid td:first-child { white-space: normal; min-width: 150px; }
+#hybrid .kv-eq .kv-tile .n { white-space: nowrap; }
+#hybrid .kv-tile.res { border-color: var(--l4); }
+.hy-svg .full { fill: var(--l4); fill-opacity: 0.16; stroke: var(--l4); stroke-width: 1.2; }
+.hy-svg .lin { fill: var(--sheet); stroke: var(--muted); stroke-width: 1; }
+.hy-svg .cache { fill: var(--signal); fill-opacity: 0.75; }
+.hy-svg .state { fill: var(--accent); }
+.hy-svg .arr { fill: var(--signal); font-size: 13px; }
+.hy-svg .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; }
+.hy-svg .ax { stroke: var(--muted); stroke-width: 1; }
+.hy-svg .full-ln { stroke: var(--signal); stroke-width: 2.5; }
+.hy-svg .hyb-ln { stroke: var(--l4); stroke-width: 2.5; }
+.hy-svg .full-dot { fill: var(--signal); }
+.hy-svg .hyb-dot { fill: var(--l4); }
+.hy-svg .dot { fill: var(--ink); }
+.hy-svg .cap80 { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 3; }
 /* Inside layer 8 (Day 15) */
 #compute td:first-child { white-space: normal; min-width: 150px; }
 #compute .kv-eq .kv-tile .n { white-space: nowrap; }
@@ -371,7 +388,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         <li><a href="#l8"><span class="bar" style="background:var(--l8)"></span><span class="nm">Compute &amp; infrastructure</span><span class="lv">L8</span></a></li>
       </ul>
       <div class="cross"><strong>Cross-cutting</strong> — identity &amp; policy, evaluation, safety &amp; guardrails, observability, governance. <a href="#cross">See below</a>.</div>
-      <div class="cross"><a href="#daily">Daily note</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
+      <div class="cross"><a href="#daily">Daily note</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
     </aside>
 
     <main>
@@ -823,6 +840,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
           <div><h4>Variants to know</h4><ul class="plain"><li><b>Dense</b>: every parameter used per token</li><li><b>MoE</b>: router picks top-k experts; large total, small active params</li><li><b>Multimodal</b>: vision/audio encoder projected into token space</li><li><b>Long context</b>: RoPE scaling, sliding-window or sparse attention</li></ul></div>
         </div>
         <p class="gv-ex"><a href="#moe">Inside layer 4 ↓</a> mixture-of-experts: why a trillion-parameter model can cost less per token than a 405B dense one.</p>
+        <p class="gv-ex"><a href="#hybrid">Trend watch ↓</a> hybrid attention: why new models keep full attention in only one layer in four, and what that does to the KV cache.</p>
       </section>
 
       <!-- TRANSFORMER BLOCK -->
@@ -1077,6 +1095,198 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
             <div class="id-rule"><strong>Choose by evals, not parameter count</strong><span>Total parameters no longer stand in for capability or cost. Run your own tasks and price the result.</span></div>
           </div>
           <span class="kv-note">Sources: N. Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer”, ICLR 2017; W. Fedus, B. Zoph &amp; N. Shazeer, “Switch Transformers”, JMLR 2022 (arXiv:2101.03961); B. Zoph et al., “ST-MoE”, 2022; Mistral AI, “Mixtral of experts” (Dec 2023); DeepSeek-AI, “DeepSeek-V3 Technical Report” (arXiv:2412.19437); Meta, Llama 4 Scout and Maverick (Apr 2025); Kimi Team, “Kimi K2: Open Agentic Intelligence” (arXiv:2507.20534); OpenAI, gpt-oss-120b and gpt-oss-20b model card (Aug 2025); J. Kaplan et al., “Scaling Laws for Neural Language Models”, 2020. Routing weights in panel 1 are illustrative; memory figures are weights only.</span>
+        </div>
+      </section>
+
+      <!-- TREND WATCH, LAYER 4: DAY 16 -->
+      <section id="hybrid">
+        <div class="sec-head">
+          <span class="layer-tag" style="color:var(--l4)"><i style="background:var(--l4)"></i>Trend watch · layer 4</span>
+          <h2>A 2.8-trillion-parameter model with a quarter of an 8B model's KV cache</h2>
+        </div>
+        <p>The <a href="#block">transformer block</a> above repeats the same full-attention layer from top to bottom, and every one of those layers keeps a <a href="#kv">KV cache</a> that grows with each token. That design is being retired. Kimi K3.1 Pro, released as open weights on 4 November 2026, has 2.8 trillion parameters, about 350 times the 8B model used across this page. Yet by Sebastian Raschka's estimate it stores about <b>33 KiB of KV cache per token</b>, against <b>128 KiB</b> for the 8B model. The reason is that only 24 of its 93 layers use full attention. The other 69 use <b>linear attention</b>, which keeps a fixed-size memory instead of a growing cache. Nearly every new open model now mixes the two.</p>
+
+        <div class="kv-panel">
+          <h3>1 · Two ways to build the stack</h3>
+          <div class="kv-svg ux-svg hy-svg">
+            <svg viewBox="0 0 680 326" role="img" aria-label="Left: a standard transformer stack of eight full-attention layers, each with a KV cache that grows with every token. Right: a hybrid stack where layers 4 and 8 are full attention with growing caches and the other six layers are linear attention, each keeping one fixed-size state.">
+              <text class="ttl" x="0" y="18">Transformer, 2017–2024</text>
+              <text x="0" y="34">every layer is full attention</text>
+              <rect class="full" x="0" y="256" width="150" height="24" rx="3"><title>Layer 1: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="272">1 · full attention</text>
+              <rect class="cache" x="158" y="261" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="272">→</text>
+              <rect class="full" x="0" y="226" width="150" height="24" rx="3"><title>Layer 2: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="242">2 · full attention</text>
+              <rect class="cache" x="158" y="231" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="242">→</text>
+              <rect class="full" x="0" y="196" width="150" height="24" rx="3"><title>Layer 3: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="212">3 · full attention</text>
+              <rect class="cache" x="158" y="201" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="212">→</text>
+              <rect class="full" x="0" y="166" width="150" height="24" rx="3"><title>Layer 4: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="182">4 · full attention</text>
+              <rect class="cache" x="158" y="171" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="182">→</text>
+              <rect class="full" x="0" y="136" width="150" height="24" rx="3"><title>Layer 5: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="152">5 · full attention</text>
+              <rect class="cache" x="158" y="141" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="152">→</text>
+              <rect class="full" x="0" y="106" width="150" height="24" rx="3"><title>Layer 6: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="122">6 · full attention</text>
+              <rect class="cache" x="158" y="111" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="122">→</text>
+              <rect class="full" x="0" y="76" width="150" height="24" rx="3"><title>Layer 7: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="92">7 · full attention</text>
+              <rect class="cache" x="158" y="81" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="92">→</text>
+              <rect class="full" x="0" y="46" width="150" height="24" rx="3"><title>Layer 8: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="10" y="62">8 · full attention</text>
+              <rect class="cache" x="158" y="51" width="112" height="14" rx="2"/>
+              <text class="arr" x="276" y="62">→</text>
+              <text class="ttl" x="370" y="18">Hybrid, 2025–26</text>
+              <text x="370" y="34">3 linear layers : 1 full layer</text>
+              <rect class="lin" x="370" y="256" width="150" height="24" rx="3"><title>Layer 1: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="272">1 · linear attention</text>
+              <rect class="state" x="528" y="261" width="14" height="14" rx="2"/>
+              <rect class="lin" x="370" y="226" width="150" height="24" rx="3"><title>Layer 2: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="242">2 · linear attention</text>
+              <rect class="state" x="528" y="231" width="14" height="14" rx="2"/>
+              <rect class="lin" x="370" y="196" width="150" height="24" rx="3"><title>Layer 3: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="212">3 · linear attention</text>
+              <rect class="state" x="528" y="201" width="14" height="14" rx="2"/>
+              <rect class="full" x="370" y="166" width="150" height="24" rx="3"><title>Layer 4: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="380" y="182">4 · full attention</text>
+              <rect class="cache" x="528" y="171" width="112" height="14" rx="2"/>
+              <text class="arr" x="646" y="182">→</text>
+              <rect class="lin" x="370" y="136" width="150" height="24" rx="3"><title>Layer 5: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="152">5 · linear attention</text>
+              <rect class="state" x="528" y="141" width="14" height="14" rx="2"/>
+              <rect class="lin" x="370" y="106" width="150" height="24" rx="3"><title>Layer 6: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="122">6 · linear attention</text>
+              <rect class="state" x="528" y="111" width="14" height="14" rx="2"/>
+              <rect class="lin" x="370" y="76" width="150" height="24" rx="3"><title>Layer 7: linear attention, keeps one fixed-size state</title></rect>
+              <text x="380" y="92">7 · linear attention</text>
+              <rect class="state" x="528" y="81" width="14" height="14" rx="2"/>
+              <rect class="full" x="370" y="46" width="150" height="24" rx="3"><title>Layer 8: full attention, keeps a KV cache that grows with every token</title></rect>
+              <text class="ink" x="380" y="62">8 · full attention</text>
+              <rect class="cache" x="528" y="51" width="112" height="14" rx="2"/>
+              <text class="arr" x="646" y="62">→</text>
+              <text x="0" y="300">8 caches that grow with every token</text>
+              <text x="370" y="300">2 growing caches + 6 fixed-size states</text>
+              <rect class="cache" x="0" y="310" width="28" height="10" rx="2"/><text x="34" y="319">KV cache: grows with context length</text>
+              <rect class="state" x="290" y="310" width="10" height="10" rx="2"/><text x="306" y="319">recurrent state: same size at 1K or 1M tokens</text>
+            </svg>
+          </div>
+          <div class="tbl">
+            <table>
+              <thead><tr><th></th><th>Full (softmax) attention</th><th>Linear attention</th></tr></thead>
+              <tbody>
+                <tr><td>What it remembers</td><td>Every past token's keys and values</td><td>One fixed-size summary, updated with each new token</td></tr>
+                <tr><td>Memory per conversation</td><td>Grows with every token</td><td>Stays the same at 1K or 1M tokens</td></tr>
+                <tr><td>Work per new token</td><td>Grows with context length</td><td>Constant</td></tr>
+                <tr><td>Good at</td><td>Finding one exact detail anywhere in the context</td><td>Carrying the gist and local order cheaply</td></tr>
+                <tr><td>Weak at</td><td>Very long contexts: memory and cost</td><td>Exact recall: a fixed summary has to forget something</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">A hybrid uses each layer type for what it does well. Most layers are linear attention: Gated DeltaNet in Qwen, Kimi Delta Attention (KDA) in Kimi, Mamba-2 in IBM Granite and NVIDIA Nemotron. In DeltaNet and KDA, a "delta rule" updates the summary by writing the new key–value pair and erasing what it overwrites, so the summary doesn't silt up. Every few layers, one full-attention layer keeps exact access to the whole context. Three linear layers to one full layer has become the common ratio. In Moonshot's Kimi Linear ablations, 3:1 beat 1:1, 7:1 and 15:1 on validation perplexity, and also beat full attention everywhere.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>2 · The memory curve for the 8B model</h3>
+          <div class="kv-svg ux-svg hy-svg">
+            <svg viewBox="0 0 680 276" role="img" aria-label="KV memory for one conversation against context length, for the 8B model. Full attention rises at 128 KiB per token to 128 GiB at one million tokens, crossing the 59.6 GiB of free memory on one H100 at about 488 thousand tokens. A 3-to-1 hybrid rises at 32 KiB per token to about 32 GiB at one million tokens.">
+              <line class="grid" x1="60" y1="230.0" x2="650" y2="230.0"/>
+              <text x="52" y="234.0" text-anchor="end">0</text>
+              <line class="grid" x1="60" y1="182.0" x2="650" y2="182.0"/>
+              <text x="52" y="186.0" text-anchor="end">32</text>
+              <line class="grid" x1="60" y1="134.0" x2="650" y2="134.0"/>
+              <text x="52" y="138.0" text-anchor="end">64</text>
+              <line class="grid" x1="60" y1="86.0" x2="650" y2="86.0"/>
+              <text x="52" y="90.0" text-anchor="end">96</text>
+              <line class="grid" x1="60" y1="38.0" x2="650" y2="38.0"/>
+              <text x="52" y="42.0" text-anchor="end">128</text>
+              <text x="60.0" y="248" text-anchor="middle">0</text>
+              <text x="133.8" y="248" text-anchor="middle">128K</text>
+              <text x="207.5" y="248" text-anchor="middle">256K</text>
+              <text x="355.0" y="248" text-anchor="middle">512K</text>
+              <text x="650.0" y="248" text-anchor="middle">1M</text>
+              <line class="ax" x1="60" y1="230" x2="650" y2="230"/>
+              <text x="52" y="14" text-anchor="end">GiB</text>
+              <text x="355" y="266" text-anchor="middle">context length, tokens (one conversation)</text>
+              <line class="cap80" x1="60" y1="140.6" x2="650" y2="140.6"/>
+              <text x="650" y="134.6" text-anchor="end">one H100, after weights: 59.6 GiB free</text>
+              <line class="full-ln" x1="60.0" y1="230.0" x2="650.0" y2="38.0"><title>Full attention: 128 KiB per token, 128 GiB at 1M tokens</title></line>
+              <line class="hyb-ln" x1="60.0" y1="229.9" x2="650.0" y2="181.9"><title>3:1 hybrid: 32 KiB per token plus about 48 MiB of fixed state, about 32 GiB at 1M tokens</title></line>
+              <text class="ink" x="646.0" y="30.0" text-anchor="end">full attention · 128 GiB</text>
+              <text class="ink" x="646.0" y="174.0" text-anchor="end">hybrid 3:1 · 32 GiB</text>
+              <circle class="dot" cx="334.7" cy="140.6" r="4"/>
+              <text x="344.7" y="158.6">full attention runs out at ~488K tokens</text>
+              <circle class="full-dot" cx="133.8" cy="206.0" r="3.5"/>
+              <circle class="hyb-dot" cx="133.8" cy="223.9" r="3.5"/>
+              <text x="125.8" y="200.0" text-anchor="end">16 GiB at 128K</text>
+              <text x="141.8" y="238.0">4 GiB</text>
+            </svg>
+          </div>
+          <p class="cap">Take the same 8B model as the <a href="#kv">KV cache</a> and <a href="#serve">serving</a> sections: 32 layers, 8 KV heads of 128 dimensions, BF16, so <b>128 KiB per token</b>. Make 24 of those layers linear attention and keep 8 full, and the cache drops to <b>32 KiB per token</b>. The linear layers add a fixed state of about 48 MiB per conversation (24 layers × 32 heads × a 128 × 128 matrix in FP32), which is tiny next to the cache. This is an illustrative conversion on this page's arithmetic, not a model you can download, but the 4× saving is what a 3:1 mix buys in general: Moonshot reports up to 75% less KV cache for Kimi Linear.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>3 · What 4× less cache means on one GPU</h3>
+          <div class="kv-eq" aria-label="For the 8B model on one H100: 128 KiB per token falls to 32; a 128K conversation needs 16 GiB with full attention and about 4 GiB hybrid; 3 such conversations fit with full attention and 14 hybrid; a 1 million token conversation needs 128 GiB with full attention, more than the GPU, and about 32 GiB hybrid">
+            <div class="kv-tile"><span class="n">128 → 32</span><span class="u">KiB of cache per token</span></div>
+            <div class="kv-tile"><span class="n">16 → 4</span><span class="u">GiB for one 128K-token conversation</span></div>
+            <div class="kv-tile res"><span class="n">3 → 14</span><span class="u">128K conversations on one H100</span></div>
+            <div class="kv-tile"><span class="n">128 → 32</span><span class="u">GiB for 1M tokens: from "won't fit" to "fits"</span></div>
+          </div>
+          <p class="cap">After 16 GB of weights, an 80 GB H100 has about 59.6 GiB left for caches. With full attention that holds three 128K-token conversations. With the hybrid it holds 14, so the same GPU serves nearly five times as many long conversations. And at 1M tokens, full attention needs 128 GiB for a single conversation, more than the whole GPU. In <a href="#serve">serving</a> terms, the hybrid moves the batch-size ceiling, which is what decides cost per token at long context. Vendors report the same direction at scale: Qwen3-Next 80B-A3B claims over 10× throughput beyond 32K tokens, and Kimi Linear up to 6× faster decoding at 1M tokens.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>4 · Who has switched</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Model</th><th>Linear layer</th><th>Full layer</th><th>Mix (linear : full)</th><th>What changed</th></tr></thead>
+              <tbody>
+                <tr><td><b>Qwen3-Next 80B-A3B</b> (Alibaba, Sep 2025)</td><td>Gated DeltaNet</td><td>Gated attention</td><td>36 : 12 (3:1)</td><td>~24 KiB/token; Qwen reports Qwen3-32B quality for under 10% of its training compute</td></tr>
+                <tr><td><b>Granite 4.0-H</b> (IBM, Oct 2025)</td><td>Mamba-2</td><td>Attention</td><td>9:1</td><td>IBM reports over 70% less memory than comparable transformers, especially with long inputs and many sessions</td></tr>
+                <tr><td><b>Kimi Linear 48B-A3B</b> (Moonshot, Oct 2025)</td><td>KDA</td><td>MLA</td><td>20 : 7 (3:1)</td><td>~7.9 KiB/token; up to 75% less KV cache and up to 6× decoding at 1M</td></tr>
+                <tr><td><b>GigaChat 3.5 Ultra 432B</b> (Sber)</td><td>Gated DeltaNet</td><td>MLA</td><td>hybrid</td><td>~4× less KV cache per token than the 700B model it replaces, and over 2× the context in the same memory</td></tr>
+                <tr><td><b>Kimi K3.1 Pro 2.8T-A104B</b> (Moonshot, Nov 2026)</td><td>KDA</td><td>Gated MLA with DeepSeek Sparse Attention</td><td>69 : 24 (~3:1)</td><td>~33 KiB/token at 1M context; also MoE, 16 of 896 experts per token (<a href="#moe">see MoE</a>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">The list keeps growing: recent papers count GLM-5.3-Flash, Qwen3.5 and Qwen3.8-Flash-Next, and NVIDIA's Nemotron 3 family among the hybrids. Two architecture trends now stack. <a href="#moe">Mixture-of-experts</a> cuts the compute per token; hybrid attention cuts the memory per token of context. Kimi K3.1 Pro uses both. KiB-per-token figures are Raschka's BF16 estimates of the growing cache; the fixed recurrent state comes on top. The other numbers are each vendor's own.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>5 · What we don't know yet</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Question</th><th>What new research found</th><th>Why it matters to architects</th></tr></thead>
+              <tbody>
+                <tr><td><b>Who does the remembering?</b></td><td>In Qwen3.5 and Granite 4.0, the linear layers build the <i>question</i> and the full-attention layers do the <i>lookup</i>. Swapping that internal question between prompts changed what the model retrieved in 97–99% of cases (Zeng et al., Nov 2026).</td><td>The cheap layers are not just compression. Pruning or quantizing them harder than the full layers can break recall.</td></tr>
+                <tr><td><b>Does recall get trained properly?</b></td><td>The layer types compete to learn the same skill. Linear layers learn retrieval faster, so the attention layers often never learn it. Pausing the linear layers' training partway through fixed this, in models up to 1B (Shen et al., Oct 2026).</td><td>Two hybrids with the same ratio can differ a lot on exact recall. Test it; don't assume it.</td></tr>
+                <tr><td><b>Can you switch models mid-conversation?</b></td><td>Routing between models now means handing over recurrent states and convolution history, not just a KV cache. A new method kept 89.9% (Qwen3.5 4B → 27B) to 94.1% (9B → 27B) of task quality and handed over about 22× faster than re-reading 16K tokens (Cai et al., Nov 2026).</td><td>Cascades and <a href="#orchestration">routers</a> get harder with hybrids: each switch either re-reads the context or needs a state translator.</td></tr>
+                <tr><td><b>Can you convert a model you already use?</b></td><td>Distilling a trained Qwen3 into a hybrid, with 75% of its attention layers replaced by linear ones, took 2.3B tokens (Chen et al., 2026).</td><td>Conversion is cheap next to pre-training, so expect hybrid versions of familiar models, with recall to re-test.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">The trade-off is still recall. A 2025 study that trained 72 small models (340M and 1.3B parameters) found that language-modelling quality barely moved as the linear-to-full ratio changed, while recall improved as full-attention layers were added, most of all at mixes richer than 3:1. It recommended between 3:1 and 6:1. That is why no frontier model has gone fully linear.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>6 · Design rules</h3>
+          <div class="id-rules">
+            <div class="id-rule"><strong>Ask for KiB per token, not just parameters</strong><span>Two models of the same size can differ 4× or more in cache. That number sets how many long conversations fit on a GPU.</span></div>
+            <div class="id-rule"><strong>Re-run your long-context evals</strong><span>Test exact recall at your real context lengths: one clause in a contract, one value in a log. That is where hybrids differ.</span></div>
+            <div class="id-rule"><strong>Re-size the fleet at long context</strong><span>If most traffic is long documents or long agent sessions, a hybrid can mean several times more conversations per GPU. At short context the gain is small.</span></div>
+            <div class="id-rule"><strong>Expect coarser prefix caching</strong><span>A recurrent state summarises the whole prefix, so it can be reused only from the points where it was saved. Check how your engine snapshots it.</span></div>
+            <div class="id-rule"><strong>Budget for re-reading when you route</strong><span>Cascades between models can't share hybrid state yet. Price in re-processing the context at each switch.</span></div>
+            <div class="id-rule"><strong>Check your serving stack first</strong><span>Each linear-layer type needs its own kernels in vLLM, SGLang or your provider. Confirm support before you pick the model.</span></div>
+          </div>
+          <span class="kv-note">Sources: Moonshot AI, Kimi K3 repository and Kimi K3.1 Pro model card and blog (Oct–Nov 2026); S. Raschka, LLM Architecture Gallery entries for Kimi K3.1 Pro, Kimi Linear 48B-A3B and Qwen3-Next 80B-A3B (KV cache per token, BF16); Kimi Team, “Kimi Linear: An Expressive, Efficient Attention Architecture”, 2025 (arXiv:2510.26692); Qwen Team, “Qwen3-Next: Towards Ultimate Training &amp; Inference Efficiency”, Sep 2025; IBM, Granite 4.0 announcement and InfoQ coverage (9:1 Mamba-2 : transformer), Oct–Nov 2025; Sber, GigaChat 3.5 Ultra model card; W. Zeng, C. Feng &amp; Y. Chen, “Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models”, Nov 2026 (arXiv:2611.01909); X. Shen et al., “Competing Learning in Hybrid Architectures”, Oct 2026 (arXiv:2610.26830); J. Cai et al., “Beyond K/V Caches: Cross-Model State Handoff in Hybrid Linear-Attention LLMs”, Nov 2026 (arXiv:2611.08133); Y. Chen et al., “Hybrid Linear Attention Done Right”, 2026 (arXiv:2601.22156); D. Wang et al., “A Systematic Analysis of Hybrid Linear Attention”, 2025 (arXiv:2507.06457). The 8B conversion, the 48 MiB state, the memory curve and the conversations-per-GPU figures are this page's arithmetic.</span>
         </div>
       </section>
 
@@ -2106,6 +2316,17 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 <script>
 /* Daily notes: add a new object at the TOP of this list each day. Newest first. */
 const NOTES = [
+  {
+    date: "2026-11-29",
+    title: "Trend watch: a 2.8-trillion-parameter model with a quarter of an 8B model's KV cache",
+    layer: "L4 Foundation model",
+    body: [
+      "Day 16 is a trend watch on layer 4. Kimi K3.1 Pro, released as open weights on 4 November, has 2.8 trillion parameters, about 350 times our 8B example model. Yet by Sebastian Raschka's estimate it stores about 33 KiB of KV cache per token, against 128 KiB for the 8B model. Only 24 of its 93 layers use full attention. The other 69 use linear attention, which keeps a fixed-size memory instead of a cache that grows with every token.",
+      "This hybrid design, usually three linear layers to one full layer, is now standard in new open models: Qwen3-Next and Qwen3.5, IBM Granite 4.0-H, Kimi Linear and K3, GigaChat 3.5, NVIDIA Nemotron 3. Converting the 8B model to 3:1 cuts its cache from 128 to 32 KiB per token, so one H100 holds 14 conversations of 128K tokens instead of 3. The open question is exact recall, and this month's papers show the cheap layers do more of the remembering than earlier work assumed.",
+      "I've added a trend-watch section after Inside layer 4 with the two stack designs, the memory curve for the 8B model, what 4× less cache means on one GPU, who has switched, the open research questions, and six design rules."
+    ],
+    takeaway: "Compare models by KV cache per token as well as parameters, re-test exact recall at your real context lengths, and expect several times more long conversations per GPU when you move to a hybrid."
+  },
   {
     date: "2026-11-24",
     title: "Layer 8: a 16 GB model needs 128 GB to train",
