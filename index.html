@@ -272,6 +272,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 
 /* Inside layer 1 (Day 8) */
 #experience td:first-child { white-space: normal; min-width: 150px; }
+/* Trend roundup (Day 17) */
+#trends td:first-child { white-space: normal; min-width: 150px; }
+#trends .kv-eq .kv-tile .n { white-space: nowrap; }
+#trends .kv-tile.res { border-color: var(--accent); }
+.tr-rel td:nth-child(2) { white-space: nowrap; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tr-svg .lay { fill: var(--sheet); stroke: var(--line); stroke-width: 1; }
+.tr-svg .hot { fill-opacity: 0.16; stroke-width: 1.2; }
+.tr-svg .chip { fill: var(--paper); stroke-width: 1.2; }
+.tr-svg .ln { stroke: var(--muted); stroke-width: 1; }
+.tr-svg .xcut { fill: var(--signal); fill-opacity: 0.12; stroke: var(--signal); stroke-width: 1.2; }
 /* Trend watch: hybrid attention (Day 16) */
 #hybrid td:first-child { white-space: normal; min-width: 150px; }
 #hybrid .kv-eq .kv-tile .n { white-space: nowrap; }
@@ -388,7 +398,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         <li><a href="#l8"><span class="bar" style="background:var(--l8)"></span><span class="nm">Compute &amp; infrastructure</span><span class="lv">L8</span></a></li>
       </ul>
       <div class="cross"><strong>Cross-cutting</strong> — identity &amp; policy, evaluation, safety &amp; guardrails, observability, governance. <a href="#cross">See below</a>.</div>
-      <div class="cross"><a href="#daily">Daily note</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
+      <div class="cross"><a href="#daily">Daily note</a> · <a href="#trends">Trends · Dec 2026</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
     </aside>
 
     <main>
@@ -406,6 +416,119 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
             <span class="eyebrow">Earlier notes</span>
             <div id="archive" class="archive"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- TREND ROUNDUP, WHOLE STACK: DAY 17 -->
+      <section id="trends">
+        <div class="sec-head">
+          <span class="layer-tag" style="color:var(--accent)"><i style="background:var(--accent)"></i>Trend roundup · whole stack</span>
+          <h2>December 2026: the stack is changing in two places at once</h2>
+        </div>
+        <p><a href="#hybrid">Day 16</a> zoomed in on one trend. Step back and this month's releases and enterprise reports point to change in two places. Inside the <a href="#l4">foundation model</a>, four design moves keep cutting the compute and memory each token needs. Above it, in <a href="#l2">orchestration</a>, <a href="#l3">retrieval</a> and the <a href="#cross">cross-cutting</a> controls, the work is shifting to how agents share context, reach tools and stay inside policy. Of eight large releases between 2 November and 3 December, <b>all eight are mixture-of-experts</b>, <b>seven use some form of sparse attention</b> and <b>three mix in linear-attention layers</b>.</p>
+
+        <div class="kv-panel">
+          <h3>1 · Where the seven trends land</h3>
+          <div class="kv-svg ux-svg tr-svg">
+            <svg viewBox="0 0 680 318" role="img" aria-label="The eight-layer stack. Layer 2, orchestration and agents, is marked with multi-agent orchestration and MCP plus A2A. Layer 3, knowledge and retrieval, with context engineering. Layer 4, the foundation model, with sparse mixture-of-experts, 3 to 1 hybrid attention, sparse attention with MLA, and looped depth. A bar spanning every layer marks guardrails and governance as cross-cutting.">
+              <text class="ttl" x="0" y="18">The stack</text>
+              <text class="ttl" x="222" y="18">Where this month's change lands</text>
+              <rect class="lay" x="0" y="36" width="210" height="24" rx="3"/>
+              <text x="10" y="52">L1 · Application &amp; experience</text>
+              <rect class="hot" style="stroke:var(--l2);fill:var(--l2)" x="0" y="68" width="210" height="24" rx="3"/>
+              <text class="ink" x="10" y="84">L2 · Orchestration &amp; agents</text>
+              <line class="ln" x1="210" y1="80" x2="222" y2="80"/>
+              <rect class="chip" style="stroke:var(--l2)" x="222" y="69" width="89" height="22" rx="11"/>
+              <text class="ink" x="266" y="84" text-anchor="middle">Multi-agent</text>
+              <rect class="chip" style="stroke:var(--l2)" x="317" y="69" width="75" height="22" rx="11"/>
+              <text class="ink" x="354" y="84" text-anchor="middle">MCP + A2A</text>
+              <rect class="hot" style="stroke:var(--l3);fill:var(--l3)" x="0" y="100" width="210" height="24" rx="3"/>
+              <text class="ink" x="10" y="116">L3 · Knowledge &amp; retrieval</text>
+              <line class="ln" x1="210" y1="112" x2="222" y2="112"/>
+              <rect class="chip" style="stroke:var(--l3)" x="222" y="101" width="141" height="22" rx="11"/>
+              <text class="ink" x="293" y="116" text-anchor="middle">Context engineering</text>
+              <rect class="hot" style="stroke:var(--l4);fill:var(--l4)" x="0" y="132" width="210" height="24" rx="3"/>
+              <text class="ink" x="10" y="148">L4 · Foundation model</text>
+              <line class="ln" x1="210" y1="144" x2="222" y2="144"/>
+              <rect class="chip" style="stroke:var(--l4)" x="222" y="133" width="82" height="22" rx="11"/>
+              <text class="ink" x="263" y="148" text-anchor="middle">Sparse MoE</text>
+              <rect class="chip" style="stroke:var(--l4)" x="310" y="133" width="82" height="22" rx="11"/>
+              <text class="ink" x="351" y="148" text-anchor="middle">Hybrid 3:1</text>
+              <rect class="chip" style="stroke:var(--l4)" x="398" y="133" width="128" height="22" rx="11"/>
+              <text class="ink" x="462" y="148" text-anchor="middle">Sparse attn + MLA</text>
+              <rect class="chip" style="stroke:var(--l4)" x="532" y="133" width="95" height="22" rx="11"/>
+              <text class="ink" x="580" y="148" text-anchor="middle">Looped depth</text>
+              <rect class="lay" x="0" y="164" width="210" height="24" rx="3"/>
+              <text x="10" y="180">L5 · Training &amp; adaptation</text>
+              <rect class="lay" x="0" y="196" width="210" height="24" rx="3"/>
+              <text x="10" y="212">L6 · Inference &amp; serving</text>
+              <rect class="lay" x="0" y="228" width="210" height="24" rx="3"/>
+              <text x="10" y="244">L7 · Data foundation</text>
+              <rect class="lay" x="0" y="260" width="210" height="24" rx="3"/>
+              <text x="10" y="276">L8 · Compute &amp; infrastructure</text>
+              <rect class="xcut" x="640" y="36" width="34" height="248" rx="4"><title>Cross-cutting: deterministic guardrails apply to every layer</title></rect>
+              <text class="ink" x="657" y="160" text-anchor="middle" transform="rotate(-90 657 160)">Guardrails · cross-cutting</text>
+              <text x="0" y="308">Seven trends: four inside the model (L4), three around it (L2, L3 and cross-cutting)</text>
+            </svg>
+          </div>
+          <p class="cap">Layers 5 to 8 matter as much as ever, but this month's architectural change is concentrated in L4 and in the layers that wrap it. The model is getting cheaper per token on its own; the new engineering is in what surrounds it.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>2 · The seven trends at a glance</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Trend</th><th>Layer</th><th>What changes</th><th>Seen in</th></tr></thead>
+              <tbody>
+                <tr><td><b>Sparse MoE is the default</b></td><td>L4</td><td>A router sends each token to a few experts, often plus one shared expert. Total parameters stop predicting compute. <a href="#moe">See MoE</a></td><td>MiniMax M4: 2.74T total, 66B active, 4 of 384 experts + 1 shared. Kimi K3.1 Pro: 16 of 896.</td></tr>
+                <tr><td><b>Hybrid attention, about 3:1</b></td><td>L4</td><td>Most layers keep a fixed-size state; a few full-attention layers keep exact recall, so the KV cache shrinks to about a quarter. <a href="#hybrid">See hybrid attention</a></td><td>Qwen4 35B-A3B (3:1 Gated DeltaNet), GigaChat 4, Kimi K3.1 Pro, Olmicro (4:1)</td></tr>
+                <tr><td><b>Sparse attention + MLA</b></td><td>L4</td><td>An indexer picks the positions worth attending to anywhere in the context; multi-head latent attention compresses the cache. Native windows of about 262K to 1M tokens are common. <a href="#kv">See KV cache</a></td><td>Mistral Large 4 (top 2,048 positions, indices and cached keys/values shared across layers), GLM-5.4, Tencent Hy4, LongCat-2.5</td></tr>
+                <tr><td><b>Looped depth</b></td><td>L4</td><td>The same block runs more than once: more effective depth from the same stored weights, but each pass still costs compute.</td><td>GLM-5.4 (middle layers twice), Inkling 2 Mini (three times), NVIDIA Dory1.0-4B (36 stored blocks, 56 effective)</td></tr>
+                <tr><td><b>Multi-agent systems on MCP + A2A</b></td><td>L2</td><td>Specialised agents talk to each other over A2A and reach tools and data over MCP. Deloitte expects agent sprawl across frameworks and protocols to grow through 2026. <a href="#orchestration">See orchestration</a></td><td>MCP now sits under the Agentic AI Foundation as open infrastructure</td></tr>
+                <tr><td><b>Context engineering &amp; memory</b></td><td>L3 / L2</td><td>What reaches the model at decision time is assembled by a pipeline that selects, ranks and compresses. More context is not better: accuracy drops as inputs grow. <a href="#retrieval">See retrieval</a></td><td>Forrester calls context engineering and "ContextOps" the missing foundation for scaling agents</td></tr>
+                <tr><td><b>Deterministic guardrails before autonomy</b></td><td>Cross-cutting</td><td>Every action an agent proposes passes a policy check outside the model: allow, escalate to a person, or block, with an audit log. <a href="#governance">See governance</a></td><td>Salesforce puts deterministic guardrails first among its 2026 agent trends</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="kv-panel">
+          <h3>3 · This month's releases, by design</h3>
+          <div class="kv-eq" aria-label="Of eight large releases between 2 November and 3 December 2026: eight are mixture-of-experts, seven use sparse attention, three are linear-attention hybrids, and the largest has 2.8 trillion parameters">
+            <div class="kv-tile res"><span class="n">8 / 8</span><span class="u">mixture-of-experts</span></div>
+            <div class="kv-tile"><span class="n">7 / 8</span><span class="u">some form of sparse attention</span></div>
+            <div class="kv-tile"><span class="n">3 / 8</span><span class="u">linear-attention hybrids</span></div>
+            <div class="kv-tile"><span class="n">2.8T</span><span class="u">largest total size (Kimi K3.1 Pro)</span></div>
+          </div>
+          <div class="tbl">
+            <table class="tr-rel">
+              <thead><tr><th>Model</th><th>Date</th><th>Decoder</th><th>Attention</th><th>Notable</th></tr></thead>
+              <tbody>
+                <tr><td><b>MiniMax M4</b> 2.74T-A66B</td><td>3 Dec</td><td>Sparse MoE</td><td>MiniMax Sparse Attention 2, all 68 layers</td><td>4 of 384 experts + shared</td></tr>
+                <tr><td><b>Qwen4</b> 35B-A3B</td><td>3 Dec</td><td>Sparse hybrid</td><td>3:1 Gated DeltaNet and Qwen Sparse Attention</td><td>8 of 256 experts; multi-token prediction</td></tr>
+                <tr><td><b>Amazon Ergo</b> 1.1T-A55B</td><td>1 Dec</td><td>Sparse MoE</td><td>3:1 sliding-window and global GQA</td><td>Global layers use no positional encoding</td></tr>
+                <tr><td><b>GigaChat 4</b> 708B-A41B</td><td>26 Nov</td><td>Sparse hybrid</td><td>Gated DeltaNet plus gated MLA with a sparse indexer</td><td>8 of 256 experts; MTP layer</td></tr>
+                <tr><td><b>GLM-5.4</b> ~750B</td><td>23 Nov</td><td>Sparse MoE</td><td>MLA with DeepSeek Sparse Attention</td><td>Middle layers run twice</td></tr>
+                <tr><td><b>Tencent Hy4</b> 770B-A49B</td><td>20 Nov</td><td>Sparse MoE</td><td>Gated MLA with DeepSeek Sparse Attention</td><td>Four-stream hyper-connections</td></tr>
+                <tr><td><b>Kimi K3.1 Pro</b> 2.8T</td><td>4 Nov</td><td>Sparse hybrid</td><td>Kimi Delta Attention and gated DSA (69 : 24)</td><td>16 of 896 experts</td></tr>
+                <tr><td><b>LongCat-2.5</b> 1.6T-A48B</td><td>2 Nov</td><td>Sparse MoE</td><td>MLA with LongCat Sparse Attention</td><td>Shortcut MoE; n-gram lookup tables</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">The one release here without sparse attention, Amazon Ergo, uses the older sliding-window recipe instead. The hybrids have research behind them: a Meta and KAIST study found that mixing attention with Mamba-style layers beat single-type models by up to 2.9% in accuracy while scaling better to long sequences.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>4 · Design rules</h3>
+          <div class="id-rules">
+            <div class="id-rule"><strong>Compare on active parameters and cache</strong><span>Total size says little about cost now. Ask for active parameters per token and KiB of cache per token.</span></div>
+            <div class="id-rule"><strong>Re-test recall when attention goes sparse</strong><span>Sparse selectors and linear layers both decide what to keep. Test exact retrieval at your real context lengths.</span></div>
+            <div class="id-rule"><strong>Price looped models by compute</strong><span>Reused layers save memory, not operations. Each extra pass adds time to every token.</span></div>
+            <div class="id-rule"><strong>Give agents one shared context layer</strong><span>Splitting work into subagents without shared state adds coordination cost and no better memory.</span></div>
+            <div class="id-rule"><strong>Standardise the wiring</strong><span>MCP for tools, A2A between agents, with both behind the same <a href="#identity">identity and policy</a> checks.</span></div>
+            <div class="id-rule"><strong>Gate actions outside the model</strong><span>Every agent action passes a deterministic check: allow, escalate or block, and every decision is logged.</span></div>
+          </div>
+          <span class="kv-note">Sources: S. Raschka, LLM Architecture Gallery, entries from 2 November to 3 December 2026 (decoder and attention types; counts in panel 3 are from these listings); Analytics Vidhya, “Top 10 Open-Weight LLM Architectures of 2026” (Dec 2026); S. Bae et al., “Hybrid Architectures for Language Models: Systematic Analysis and Design Insights” (arXiv:2510.04800, v3 Apr 2026); Forrester, “Context Engineering And ContextOps: The Missing Foundation For Scaling Agentic AI” (2026); Deloitte, TMT Predictions 2026, “AI agent orchestration”; Salesforce, “8 Ways AI Agents Are Evolving in 2026”; O'Reilly Radar, “Why multi-agent systems need memory engineering” (2026).</span>
         </div>
       </section>
 
@@ -2316,6 +2439,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 <script>
 /* Daily notes: add a new object at the TOP of this list each day. Newest first. */
 const NOTES = [
+  {
+    date: "2026-12-07",
+    title: "Trend roundup: the stack is changing in two places at once",
+    layer: "Whole stack",
+    body: [
+      "Day 17 steps back for a trend roundup across the whole stack. Of eight large releases between 2 November and 3 December, all eight are mixture-of-experts, seven use some form of sparse attention, and three mix in linear-attention layers. MiniMax M4 holds 2.74 trillion parameters but sends each token through 4 of its 384 experts plus a shared one, about 66 billion active. Some models now reuse layers instead of adding them: GLM-5.4 runs its middle layers twice.",
+      "The other half of the change sits above the model. Agents are being built as teams that talk to each other over A2A and reach tools over MCP, which now sits under the Agentic AI Foundation. Forrester calls context engineering the missing foundation for scaling agents, and deterministic guardrails are moving ahead of autonomy. I've added a trend-roundup section after the daily note with where the seven trends land on the stack, the trends at a glance, this month's releases by design, and six design rules."
+    ],
+    takeaway: "The model layer keeps getting cheaper per token on its own. The work for enterprise architects has moved up the stack, to shared context, open protocols and policy gates that sit outside the model."
+  },
   {
     date: "2026-11-29",
     title: "Trend watch: a 2.8-trillion-parameter model with a quarter of an 8B model's KV cache",
