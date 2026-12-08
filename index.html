@@ -272,6 +272,12 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 
 /* Inside layer 1 (Day 8) */
 #experience td:first-child { white-space: normal; min-width: 150px; }
+/* Platform watch: AWS (Day 18) */
+#aws td:first-child { white-space: normal; min-width: 150px; }
+#aws .kv-eq .kv-tile .n { white-space: nowrap; }
+#aws .kv-tile.res { border-color: var(--signal); }
+.aws-gif { margin: 0; display: grid; gap: 10px; }
+.aws-gif img { display: block; width: 100%; max-width: 800px; height: auto; border-radius: 6px; border: 1px solid var(--line); background: #0b0b10; }
 /* Trend roundup (Day 17) */
 #trends td:first-child { white-space: normal; min-width: 150px; }
 #trends .kv-eq .kv-tile .n { white-space: nowrap; }
@@ -398,7 +404,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         <li><a href="#l8"><span class="bar" style="background:var(--l8)"></span><span class="nm">Compute &amp; infrastructure</span><span class="lv">L8</span></a></li>
       </ul>
       <div class="cross"><strong>Cross-cutting</strong> — identity &amp; policy, evaluation, safety &amp; guardrails, observability, governance. <a href="#cross">See below</a>.</div>
-      <div class="cross"><a href="#daily">Daily note</a> · <a href="#trends">Trends · Dec 2026</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
+      <div class="cross"><a href="#daily">Daily note</a> · <a href="#trends">Trends · Dec 2026</a> · <a href="#aws">AWS in AI</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
     </aside>
 
     <main>
@@ -416,6 +422,82 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
             <span class="eyebrow">Earlier notes</span>
             <div id="archive" class="archive"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- PLATFORM WATCH, AWS: DAY 18 -->
+      <section id="aws">
+        <div class="sec-head">
+          <span class="layer-tag" style="color:var(--signal)"><i style="background:var(--signal)"></i>Platform watch · AWS</span>
+          <h2>AWS in AI: the biggest cloud, selling every layer below the app</h2>
+        </div>
+        <p>AWS still runs the largest share of the cloud market, and AI is now the main reason enterprises buy more of it. In Q3 2026 AWS held <b>26%</b> of a <b>$168 billion</b> quarterly market, and its revenue grew <b>39%</b> to <b>$46 billion</b>, its fastest growth in almost five years. Its strategy is to own every layer of the <a href="#l1">stack</a> except the application: its own chips at <a href="#l8">L8</a>, a model marketplace at <a href="#l4">L4</a>, agent runtimes at <a href="#l2">L2</a>, and governance across all of them. Its rivals are growing faster, so AWS leads on size, not momentum.</p>
+
+        <div class="kv-panel">
+          <h3>1 · The 48-second version</h3>
+          <figure class="aws-gif">
+            <img src="aws-ai-landscape-2026-bedrock-trainium-agents.gif" width="800" height="450" loading="lazy" alt="Animated explainer: how AWS fits into the AI landscape in December 2026. Cloud market share, the AWS AI stack from Trainium chips to Bedrock and AgentCore, Trainium3 token economics, Bedrock model routing and budgets, the Amazon and Anthropic partnership, and agent governance with IAM for Agents and Greenlight.">
+            <figcaption class="cap">Market, stack, silicon, models, partners and agent governance, in six scenes. Bedrock Gateway, smart routing and Greenlight are in preview; the routing shown is illustrative.</figcaption>
+          </figure>
+        </div>
+
+        <div class="kv-panel">
+          <h3>2 · Four numbers</h3>
+          <div class="kv-eq" aria-label="AWS held 26% of the cloud market in Q3 2026, its revenue grew 39%, AWS says Trainium3 gives 2 times the tokens per dollar of NVIDIA GB300 on inference, and Anthropic has committed more than 100 billion dollars over ten years to AWS">
+            <div class="kv-tile"><span class="n">26%</span><span class="u">cloud market share, Q3 2026 (down 3 points)</span></div>
+            <div class="kv-tile"><span class="n">+39%</span><span class="u">AWS revenue growth, to $46.0B</span></div>
+            <div class="kv-tile res"><span class="n">2×</span><span class="u">tokens per dollar, Trainium3 vs GB300 (AWS figure)</span></div>
+            <div class="kv-tile"><span class="n">$100B+</span><span class="u">Anthropic's 10-year AWS commitment</span></div>
+          </div>
+          <p class="cap">Azure grew 48% and Google Cloud 103% in the same quarter. Synergy Research estimates AI-specific services are now about a third of the whole cloud market.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>3 · AWS on the eight-layer stack</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Layer</th><th>AWS services</th><th>New at re:Invent 2026</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#l1">L1</a> Application &amp; experience</td><td>Kiro, Amazon Q, Amazon Connect, AWS Quick</td><td>Kiro Crew: a shared agent workspace with team memory, skills and schedules</td></tr>
+                <tr><td><a href="#l2">L2</a> Orchestration &amp; agents</td><td>Bedrock AgentCore, Claude Managed Agents for Bedrock (preview)</td><td>AgentCore cost visibility, agent payments, simpler tool integration</td></tr>
+                <tr><td><a href="#l3">L3</a> Knowledge &amp; retrieval</td><td>Bedrock Knowledge Bases, OpenSearch, AWS Context</td><td>AWS Context generally available: a free semantic layer and context graph</td></tr>
+                <tr><td><a href="#l4">L4</a> Foundation model</td><td>Bedrock: Claude, GPT-6 Cyber, Nova, Ergo and open-weight models</td><td>Amazon Ergo, open weights: 400 tokens/s at $1 / $3 per million input / output tokens</td></tr>
+                <tr><td><a href="#l5">L5</a> Training &amp; adaptation</td><td>SageMaker AI, Bedrock fine-tuning</td><td>Ergo fine-tuning through SageMaker AI</td></tr>
+                <tr><td><a href="#l6">L6</a> Inference &amp; serving</td><td>Bedrock serving, SageMaker endpoints, Trainium3SR</td><td>Bedrock Gateway budgets and smart routing (gated preview)</td></tr>
+                <tr><td><a href="#l7">L7</a> Data foundation</td><td>S3, Redshift, Athena, EMR</td><td>DuckDB becomes the engine across Athena, EMR and Redshift</td></tr>
+                <tr><td><a href="#l8">L8</a> Compute &amp; infrastructure</td><td>Trainium2/3, Graviton, EC2 P-series (NVIDIA), AI Factories</td><td>P7 Vera Rubin UltraServers; Claude on-premises through AI Factories</td></tr>
+                <tr><td><a href="#cross">Cross-cutting</a></td><td>IAM, CloudTrail, CloudWatch, Bedrock Guardrails</td><td>IAM for Agents, Greenlight deterministic rules, CloudWatch Omni agent traces</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="kv-panel">
+          <h3>4 · AWS, Azure and Google Cloud</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th></th><th>AWS</th><th>Microsoft Azure</th><th>Google Cloud</th></tr></thead>
+              <tbody>
+                <tr><td>Share, Q3 2026</td><td>26% (−3 pts)</td><td>19% (−1 pt)</td><td>16% (+3 pts)</td></tr>
+                <tr><td>Quarterly revenue, growth</td><td>$46.0B, +39%</td><td>$33.2B, +48%</td><td>$30.7B, +103% (includes TPU system sales)</td></tr>
+                <tr><td>Own AI chips</td><td>Trainium, Graviton</td><td>Maia</td><td>TPUs</td></tr>
+                <tr><td>Model platform</td><td>Amazon Bedrock</td><td>Microsoft Foundry</td><td>Vertex AI</td></tr>
+                <tr><td>Anchor frontier partner</td><td>Anthropic</td><td>OpenAI</td><td>Google DeepMind (Gemini)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">Claude is the one frontier model family offered on all three clouds, so the model rarely decides the cloud. Data location, identity and existing contracts usually do.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>5 · Design rules</h3>
+          <div class="id-rules">
+            <div class="id-rule"><strong>Design cloud-neutral, deploy cloud-native</strong><span>Keep the eight layers the same; swap Bedrock, Foundry or Vertex AI at L4 and the agent runtime at L2.</span></div>
+            <div class="id-rule"><strong>Follow the data</strong><span>AI usually runs where the data, identity and audit trail already live. Moving data to reach a model is the costly path.</span></div>
+            <div class="id-rule"><strong>Compare cost per million tokens</strong><span>Custom chips and smart routing change unit cost. Price your own workload per token, not per GPU-hour.</span></div>
+            <div class="id-rule"><strong>Make agent governance a buying criterion</strong><span>Per-agent identity, deterministic rules and audit are now first-party on AWS. Check the equivalents before building your own (<a href="#identity">identity &amp; policy</a>).</span></div>
+          </div>
+          <span class="kv-note">Sources: Amazon, “AWS re:Invent 2026 news briefing” (updated 4 Dec 2026); AWS Builder Center, “AWS re:Invent 2026 Matt Garman keynote summary”; Amazon, “Amazon invests additional $5 billion in Anthropic” (20 Apr 2026); Anthropic, “Anthropic and Amazon expand collaboration for up to 5 gigawatts of new compute” (20 Apr 2026); CRN, cloud market share Q3 2026 (Synergy Research data); TelecomTV, “AI drives cloud services sector growth to 55% in Q3” (30 Oct 2026). Trainium3's 2× figure is AWS's own inference benchmark claim. Maia is from general knowledge.</span>
         </div>
       </section>
 
@@ -2439,6 +2521,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 <script>
 /* Daily notes: add a new object at the TOP of this list each day. Newest first. */
 const NOTES = [
+  {
+    date: "2026-12-08",
+    title: "Platform watch: AWS is the biggest cloud in AI, but no longer the fastest",
+    layer: "Whole stack",
+    body: [
+      "Day 18 looks at one provider across the whole stack. AWS held 26% of a $168 billion quarterly cloud market in Q3 2026 and grew 39% to $46 billion, but Azure grew 48% and Google Cloud 103%. AWS sells a first-party service at every layer below the app: Trainium chips, SageMaker AI, Amazon Bedrock with Claude, GPT-6 Cyber, Nova and the new open-weight Ergo, and Bedrock AgentCore for agents.",
+      "Two things set it apart. Its own silicon: AWS says Trainium3 gives twice the tokens per dollar of NVIDIA's GB300 on inference, and Anthropic has committed more than $100 billion over ten years for up to 5 GW of Trainium. And governance: re:Invent 2026 added a verified identity per agent, deterministic rule checks outside the agent, and audit of agent actions. I've added a platform-watch section with a 48-second animated explainer, four numbers, AWS mapped onto all eight layers, a three-cloud comparison and four design rules."
+    ],
+    takeaway: "Know AWS deeply but design for more than one cloud: keep the architecture cloud-neutral, run AI where the data already lives, and compare providers on cost per million tokens and built-in agent governance."
+  },
   {
     date: "2026-12-07",
     title: "Trend roundup: the stack is changing in two places at once",
