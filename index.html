@@ -473,7 +473,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         <p>Our <a href="#l1">eight-layer stack</a> shows how one AI system works. The <b>AI landscape</b> is the same stack seen as a market: the companies that sell each layer, and the deals that tie them together. It has six tiers, from chips at the bottom to apps and agents at the top. Each tier buys from the one beneath it. The strangest thing on the map this year: Amazon has invested or committed <b>$63 billion</b> in Anthropic and OpenAI, the two labs that together take <b>86%</b> of enterprise LLM API spend, and it sells both labs' models on Bedrock.</p>
 
         <div class="kv-panel">
-          <h3>1 · The map</h3>
+          <h3>1 · The 42-second version</h3>
+          <figure class="aws-gif">
+            <img src="ai-landscape-2026-aws-anthropic-openai-google-model-providers.gif" width="800" height="450" loading="lazy" decoding="async" alt="Animated explainer of the AI landscape in December 2026: six tiers from silicon and cloud to model labs, model platforms and apps, with AWS present in every tier; Anthropic and OpenAI taking 86% of enterprise LLM API spend; Amazon's $13 billion stake in Anthropic and $50 billion commitment to OpenAI; the deal web between AWS, Microsoft Azure, Google Cloud and the model labs; which cloud sells Claude, GPT-6, Grok and Gemini; and open-weight models' share of tokens versus spend.">
+            <figcaption class="cap">The map, the money, the deal web, the shelves and the token split, in six scenes. Prefer video? <a href="ai-landscape-2026-aws-anthropic-openai-google-model-providers.mp4">Watch the MP4</a>.</figcaption>
+          </figure>
+          <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "The AI landscape in 2026: who sells each layer, and where AWS and the model providers fit", "description": "A 42-second explainer: the six tiers of the AI market, how AWS fits, the deals between AWS, Microsoft, Google, Anthropic and OpenAI, which cloud sells which model, and open-weight versus frontier models.", "thumbnailUrl": "https://jacobian645-collab.github.io/aiarchitecturecore/ai-landscape-2026-aws-anthropic-openai-google-model-providers-still.png", "contentUrl": "https://jacobian645-collab.github.io/aiarchitecturecore/ai-landscape-2026-aws-anthropic-openai-google-model-providers.mp4", "uploadDate": "2026-12-11", "duration": "PT42S", "keywords": "AI landscape, AWS, Amazon Bedrock, Anthropic, OpenAI, Google Gemini, Microsoft Foundry, model providers, AI architecture"}</script>
+        </div>
+
+        <div class="kv-panel">
+          <h3>2 · The map</h3>
           <div class="kv-svg ls-svg">
 <svg viewBox="0 0 760 386" role="img" aria-label="The AI landscape as six tiers of companies, from silicon at the bottom to apps and agents at the top. Silicon: NVIDIA, AMD, Google TPU, Microsoft Maia, Broadcom. Cloud and compute: Microsoft Azure, Google Cloud, Oracle, CoreWeave. Open-weight labs: DeepSeek, Qwen, Kimi, Z.ai, MiniMax, Mistral, gpt-oss. Frontier labs: Anthropic, OpenAI, Google DeepMind, xAI, Meta. Model platforms: Microsoft Foundry, Gemini Enterprise Agent Platform, OpenRouter. Apps and agents: Claude Code, Codex, Microsoft 365 Copilot, Gemini Enterprise. A highlighted AWS column runs through every tier: Trainium and Graviton, EC2 and AI Factories, the open-weight Ergo model, Nova, Bedrock and AgentCore, Kiro and Amazon Q. Amazon holds stakes in Anthropic and OpenAI.">
 <text class="ttl" x="0" y="18">Tier</text>
@@ -586,7 +595,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>2 · Five numbers</h3>
+          <h3>3 · Five numbers</h3>
           <div class="kv-eq" aria-label="Enterprise AI deployment spend reached 176.8 billion dollars in 2026; three frontier labs captured 69% of it; Anthropic and OpenAI take 86% of enterprise LLM API spend; Amazon has invested or committed 63 billion dollars in those two labs; open-weight models carried 78% of OpenRouter tokens by late November 2026">
             <div class="kv-tile"><span class="n">$176.8B</span><span class="u">enterprise AI deployment spend, 2026 (5.4× in a year)</span></div>
             <div class="kv-tile"><span class="n">69%</span><span class="u">of it to three labs: Anthropic, OpenAI, Google</span></div>
@@ -598,7 +607,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>3 · The deal web: clouds own pieces of the labs that rent their chips</h3>
+          <h3>4 · The deal web: clouds own pieces of the labs that rent their chips</h3>
           <div class="kv-svg ls-svg">
 <svg viewBox="0 0 760 300" role="img" aria-label="The deal web between the three largest clouds and the three largest model labs. AWS is tied to both Anthropic and OpenAI by equity investments and long cloud commitments. Microsoft Azure is OpenAI's primary cloud and also holds a compute deal with Anthropic. Google Cloud supplies TPUs to Anthropic and owns Google DeepMind, maker of Gemini.">
 <text class="ttl" x="0" y="18">Clouds</text><text class="ttl" x="746" y="18" text-anchor="end">Model labs · share of enterprise API spend, 2026</text>
@@ -648,7 +657,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>4 · Which shelf carries which model</h3>
+          <h3>5 · Which shelf carries which model</h3>
           <div class="tbl">
             <table class="ls-matrix">
               <thead><tr><th>Model</th><th>Lab</th><th>AWS Bedrock</th><th>Microsoft Foundry</th><th>Google Cloud</th></tr></thead>
@@ -669,7 +678,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>5 · Two landscapes: one for dollars, one for tokens</h3>
+          <h3>6 · Two landscapes: one for dollars, one for tokens</h3>
           <div class="kv-svg ls-svg ls-bars">
 <svg viewBox="0 0 740 256" role="img" aria-label="Dollars and tokens tell different stories. Enterprise LLM API spend in 2026: Anthropic 55%, OpenAI 31%, Google 9%, everyone else 5%. Open-source models carry 19% of enterprise tokens but 4% of spend. On OpenRouter, open-weight models carried 78% of tokens by late November 2026.">
 <text class="ttl" x="0" y="18">Where the dollars go</text>
@@ -703,7 +712,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>6 · Where AWS fits, tier by tier</h3>
+          <h3>7 · Where AWS fits, tier by tier</h3>
           <div class="tbl">
             <table class="ls-fit">
               <thead><tr><th>Tier</th><th>AWS plays as</th><th>Strength</th><th>Gap to watch</th></tr></thead>
@@ -720,7 +729,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         </div>
 
         <div class="kv-panel">
-          <h3>7 · Design rules</h3>
+          <h3>8 · Design rules</h3>
           <div class="id-rules">
             <div class="id-rule"><strong>Pick the shelf by where the data lives</strong><span>The leading closed models now reach at least two clouds. Choose the cloud for data, identity and audit, then pick models from its shelf.</span></div>
             <div class="id-rule"><strong>Route by value, not by vendor</strong><span>Send bulk, repeatable tokens to open-weight models and judgment-heavy work to frontier ones (<a href="#orchestration">router pattern</a>).</span></div>
@@ -2835,7 +2844,7 @@ const NOTES = [
     layer: "Whole stack",
     body: [
       "Day 19 zooms out from one cloud to the whole AI landscape: the same eight layers seen as a market of companies. Six tiers sell to each other: silicon (NVIDIA, TPUs, Trainium), cloud and compute, frontier labs (Anthropic, OpenAI, Google DeepMind, xAI, Meta), open-weight labs (DeepSeek, Qwen, Kimi, Z.ai, Mistral), model platforms (Bedrock, Microsoft Foundry, Google's Gemini Enterprise Agent Platform) and apps and agents. AWS, Microsoft and Google each sell something in every tier, but only Google has a leading frontier model of its own.",
-      "The money is concentrated: Anthropic and OpenAI take 86% of enterprise LLM API spend, and Amazon has invested or committed $63 billion across the two of them, while both have committed to Trainium. The tokens are not: open-weight models carried 78% of OpenRouter tokens by late November, yet open-source models took only 4% of enterprise spend in Menlo's survey. I've added a landscape-map section with the six-tier map, five numbers, the deal web between clouds and labs, which cloud sells which model, dollars versus tokens, where AWS fits tier by tier, and six design rules."
+      "The money is concentrated: Anthropic and OpenAI take 86% of enterprise LLM API spend, and Amazon has invested or committed $63 billion across the two of them, while both have committed to Trainium. The tokens are not: open-weight models carried 78% of OpenRouter tokens by late November, yet open-source models took only 4% of enterprise spend in Menlo's survey. I've added a landscape-map section with a 42-second animated explainer, the six-tier map, five numbers, the deal web between clouds and labs, which cloud sells which model, dollars versus tokens, where AWS fits tier by tier, and six design rules."
     ],
     takeaway: "Choose the cloud for your data, identity and audit, then choose models from its shelf. Route bulk tokens to open weights and judgment to frontier models, and keep a second lab ready to switch to."
   },
