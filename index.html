@@ -272,6 +272,45 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 
 /* Inside layer 1 (Day 8) */
 #experience td:first-child { white-space: normal; min-width: 150px; }
+/* Landscape map (Day 19) */
+#landscape .kv-eq .kv-tile .n { white-space: nowrap; }
+#landscape .kv-tile.res { border-color: var(--signal); }
+.ls-svg svg { max-width: 760px; min-width: 600px; }
+.ls-svg .band { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
+.ls-svg .tier { font-family: var(--display); font-size: 13px; font-weight: 600; fill: var(--ink); }
+.ls-svg .chip { fill: var(--sheet); stroke: var(--line); stroke-width: 1; }
+.ls-svg .chip.f { stroke: var(--accent); stroke-width: 1.4; }
+.ls-svg .chip.o { stroke: var(--l4); stroke-width: 1.4; stroke-dasharray: 4 2; }
+.ls-svg .awscol { fill: var(--signal); fill-opacity: 0.06; stroke: var(--signal); stroke-width: 1; stroke-dasharray: 4 3; }
+.ls-svg .aws { fill: var(--signal); fill-opacity: 0.14; stroke: var(--signal); stroke-width: 1.4; }
+.ls-svg .stake { fill: var(--signal); stroke: var(--sheet); stroke-width: 1.5; }
+.ls-svg .ink { fill: var(--ink); }
+.ls-svg .sig { fill: var(--signal); }
+.ls-svg .nm { font-family: var(--display); font-size: 13px; font-weight: 600; fill: var(--ink); }
+.ls-svg .node { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; }
+.ls-svg .node.aws { stroke: var(--signal); stroke-width: 2; }
+.ls-svg .e { stroke: var(--muted); stroke-width: 2; fill: none; }
+.ls-svg .e.aws { stroke: var(--signal); stroke-width: 3.2; }
+.ls-svg .e.own { stroke-dasharray: 5 4; }
+.ls-svg .bdg { fill: var(--sheet); stroke: var(--muted); stroke-width: 1.4; }
+.ls-svg .bdg.aws { stroke: var(--signal); }
+.ls-svg .bn { fill: var(--ink); font-size: 11px; font-weight: 500; }
+.ls-bars .sg { stroke: var(--sheet); stroke-width: 1; }
+.ls-bars .sg.a { fill: var(--accent); }
+.ls-bars .sg.b { fill: var(--accent); fill-opacity: 0.55; }
+.ls-bars .sg.c { fill: var(--accent); fill-opacity: 0.3; }
+.ls-bars .sg.d { fill: var(--line); }
+.ls-bars .sg.o { fill: var(--l4); }
+.ls-bars .sg.k { fill: var(--accent-soft); }
+.ls-bars .lbw { fill: var(--sheet); font-size: 11px; font-weight: 500; }
+.ls-bars .lb { fill: var(--ink); font-size: 11px; }
+.ls-matrix td:nth-child(n+3), .ls-matrix th:nth-child(n+3) { white-space: nowrap; }
+.ls-deals td:first-child { font-family: var(--mono); color: var(--signal); }
+.ls-fit td:first-child { white-space: nowrap; font-weight: 600; }
+.ls-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.ls-dot.ga { background: var(--l4); }
+.ls-dot.pv { border: 2px solid var(--l5); }
+.ls-dot.no { background: var(--line); }
 /* Platform watch: AWS (Day 18) */
 #aws td:first-child { white-space: normal; min-width: 150px; }
 #aws .kv-eq .kv-tile .n { white-space: nowrap; }
@@ -404,7 +443,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
         <li><a href="#l8"><span class="bar" style="background:var(--l8)"></span><span class="nm">Compute &amp; infrastructure</span><span class="lv">L8</span></a></li>
       </ul>
       <div class="cross"><strong>Cross-cutting</strong> — identity &amp; policy, evaluation, safety &amp; guardrails, observability, governance. <a href="#cross">See below</a>.</div>
-      <div class="cross"><a href="#daily">Daily note</a> · <a href="#trends">Trends · Dec 2026</a> · <a href="#aws">AWS in AI</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
+      <div class="cross"><a href="#daily">Daily note</a> · <a href="#landscape">AI landscape</a> · <a href="#trends">Trends · Dec 2026</a> · <a href="#aws">AWS in AI</a> · <a href="#experience">Inside L1</a> · <a href="#orchestration">Inside L2</a> · <a href="#retrieval">Inside L3</a> · <a href="#moe">Inside L4</a> · <a href="#adapt">Inside L5</a> · <a href="#serve">Inside L6</a> · <a href="#corpus">Inside L7</a> · <a href="#compute">Inside L8</a> · <a href="#hybrid">Hybrid attention</a> · <a href="#block">Transformer block</a> · <a href="#kv">KV cache</a> · <a href="#identity">Identity &amp; policy</a> · <a href="#governance">Governance by design</a> · <a href="#funfact">Fun fact</a> · <a href="#jev">JEV</a> · <a href="#scale">8 GPUs to 16,384</a> · <a href="#flow">Request lifecycle</a> · <a href="#tradeoffs">Trade-offs</a></div>
     </aside>
 
     <main>
@@ -422,6 +461,275 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
             <span class="eyebrow">Earlier notes</span>
             <div id="archive" class="archive"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- LANDSCAPE MAP, WHOLE STACK: DAY 19 -->
+      <section id="landscape">
+        <div class="sec-head">
+          <span class="layer-tag" style="color:var(--signal)"><i style="background:var(--signal)"></i>Landscape map · whole stack</span>
+          <h2>The AI landscape: who sells each layer, and why Amazon backs both leading labs</h2>
+        </div>
+        <p>Our <a href="#l1">eight-layer stack</a> shows how one AI system works. The <b>AI landscape</b> is the same stack seen as a market: the companies that sell each layer, and the deals that tie them together. It has six tiers, from chips at the bottom to apps and agents at the top. Each tier buys from the one beneath it. The strangest thing on the map this year: Amazon has invested or committed <b>$63 billion</b> in Anthropic and OpenAI, the two labs that together take <b>86%</b> of enterprise LLM API spend, and it sells both labs' models on Bedrock.</p>
+
+        <div class="kv-panel">
+          <h3>1 · The map</h3>
+          <div class="kv-svg ls-svg">
+<svg viewBox="0 0 760 386" role="img" aria-label="The AI landscape as six tiers of companies, from silicon at the bottom to apps and agents at the top. Silicon: NVIDIA, AMD, Google TPU, Microsoft Maia, Broadcom. Cloud and compute: Microsoft Azure, Google Cloud, Oracle, CoreWeave. Open-weight labs: DeepSeek, Qwen, Kimi, Z.ai, MiniMax, Mistral, gpt-oss. Frontier labs: Anthropic, OpenAI, Google DeepMind, xAI, Meta. Model platforms: Microsoft Foundry, Gemini Enterprise Agent Platform, OpenRouter. Apps and agents: Claude Code, Codex, Microsoft 365 Copilot, Gemini Enterprise. A highlighted AWS column runs through every tier: Trainium and Graviton, EC2 and AI Factories, the open-weight Ergo model, Nova, Bedrock and AgentCore, Kiro and Amazon Q. Amazon holds stakes in Anthropic and OpenAI.">
+<text class="ttl" x="0" y="18">Tier</text>
+<text class="ttl" x="158" y="18">Who sells it</text>
+<rect class="awscol" x="598" y="26" width="158" height="320" rx="6"/>
+<text class="ttl sig" x="606" y="18">AWS</text>
+<rect class="band" x="0" y="40" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="59">Apps &amp; agents</text>
+<text x="10" y="75">L1–L2</text>
+<rect class="chip " x="158" y="50" width="89" height="24" rx="12"/>
+<text class="ink" x="202" y="66" text-anchor="middle">Claude Code</text>
+<rect class="chip " x="253" y="50" width="49" height="24" rx="12"/>
+<text class="ink" x="278" y="66" text-anchor="middle">Codex</text>
+<rect class="chip " x="308" y="50" width="95" height="24" rx="12"/>
+<text class="ink" x="356" y="66" text-anchor="middle">M365 Copilot</text>
+<rect class="chip " x="409" y="50" width="128" height="24" rx="12"/>
+<text class="ink" x="473" y="66" text-anchor="middle">Gemini Enterprise</text>
+<rect class="aws" x="606" y="50" width="42" height="24" rx="12"/>
+<text class="ink" x="627" y="66" text-anchor="middle">Kiro</text>
+<rect class="aws" x="654" y="50" width="69" height="24" rx="12"/>
+<text class="ink" x="688" y="66" text-anchor="middle">Amazon Q</text>
+<rect class="band" x="0" y="92" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="111">Model platforms</text>
+<text x="10" y="127">L2 · L3 · L6</text>
+<rect class="chip " x="158" y="102" width="128" height="24" rx="12"/>
+<text class="ink" x="222" y="118" text-anchor="middle">Microsoft Foundry</text>
+<rect class="chip " x="292" y="102" width="155" height="24" rx="12"/>
+<text class="ink" x="370" y="118" text-anchor="middle">Gemini Agent Platform</text>
+<rect class="chip " x="453" y="102" width="82" height="24" rx="12"/>
+<text class="ink" x="494" y="118" text-anchor="middle">OpenRouter</text>
+<rect class="aws" x="606" y="102" width="62" height="24" rx="12"/>
+<text class="ink" x="637" y="118" text-anchor="middle">Bedrock</text>
+<rect class="aws" x="674" y="102" width="75" height="24" rx="12"/>
+<text class="ink" x="712" y="118" text-anchor="middle">AgentCore</text>
+<rect class="band" x="0" y="144" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="163">Frontier labs</text>
+<text x="10" y="179">L4–L5 · closed</text>
+<rect class="chip f" x="158" y="154" width="75" height="24" rx="12"/>
+<text class="ink" x="196" y="170" text-anchor="middle">Anthropic</text>
+<circle class="stake" cx="229" cy="155" r="5"><title>Amazon holds a stake</title></circle>
+<rect class="chip f" x="239" y="154" width="56" height="24" rx="12"/>
+<text class="ink" x="267" y="170" text-anchor="middle">OpenAI</text>
+<circle class="stake" cx="291" cy="155" r="5"><title>Amazon holds a stake</title></circle>
+<rect class="chip f" x="301" y="154" width="115" height="24" rx="12"/>
+<text class="ink" x="358" y="170" text-anchor="middle">Google DeepMind</text>
+<rect class="chip f" x="422" y="154" width="36" height="24" rx="12"/>
+<text class="ink" x="440" y="170" text-anchor="middle">xAI</text>
+<rect class="chip f" x="464" y="154" width="69" height="24" rx="12"/>
+<text class="ink" x="498" y="170" text-anchor="middle">Meta MSL</text>
+<rect class="aws" x="606" y="154" width="42" height="24" rx="12"/>
+<text class="ink" x="627" y="170" text-anchor="middle">Nova</text>
+<rect class="band" x="0" y="196" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="215">Open-weight labs</text>
+<text x="10" y="231">L4–L5 · open</text>
+<rect class="chip o" x="158" y="206" width="69" height="24" rx="12"/>
+<text class="ink" x="192" y="222" text-anchor="middle">DeepSeek</text>
+<rect class="chip o" x="233" y="206" width="42" height="24" rx="12"/>
+<text class="ink" x="254" y="222" text-anchor="middle">Qwen</text>
+<rect class="chip o" x="281" y="206" width="42" height="24" rx="12"/>
+<text class="ink" x="302" y="222" text-anchor="middle">Kimi</text>
+<rect class="chip o" x="329" y="206" width="42" height="24" rx="12"/>
+<text class="ink" x="350" y="222" text-anchor="middle">Z.ai</text>
+<rect class="chip o" x="377" y="206" width="62" height="24" rx="12"/>
+<text class="ink" x="408" y="222" text-anchor="middle">MiniMax</text>
+<rect class="chip o" x="445" y="206" width="62" height="24" rx="12"/>
+<text class="ink" x="476" y="222" text-anchor="middle">Mistral</text>
+<rect class="chip o" x="513" y="206" width="62" height="24" rx="12"/>
+<text class="ink" x="544" y="222" text-anchor="middle">gpt-oss</text>
+<rect class="aws" x="606" y="206" width="42" height="24" rx="12"/>
+<text class="ink" x="627" y="222" text-anchor="middle">Ergo</text>
+<rect class="band" x="0" y="248" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="267">Cloud &amp; compute</text>
+<text x="10" y="283">L6–L8</text>
+<rect class="chip " x="158" y="258" width="115" height="24" rx="12"/>
+<text class="ink" x="216" y="274" text-anchor="middle">Microsoft Azure</text>
+<rect class="chip " x="279" y="258" width="95" height="24" rx="12"/>
+<text class="ink" x="326" y="274" text-anchor="middle">Google Cloud</text>
+<rect class="chip " x="380" y="258" width="82" height="24" rx="12"/>
+<text class="ink" x="421" y="274" text-anchor="middle">Oracle OCI</text>
+<rect class="chip " x="468" y="258" width="75" height="24" rx="12"/>
+<text class="ink" x="506" y="274" text-anchor="middle">CoreWeave</text>
+<rect class="aws" x="606" y="258" width="36" height="24" rx="12"/>
+<text class="ink" x="624" y="274" text-anchor="middle">EC2</text>
+<rect class="aws" x="648" y="258" width="95" height="24" rx="12"/>
+<text class="ink" x="696" y="274" text-anchor="middle">AI Factories</text>
+<rect class="band" x="0" y="300" width="590" height="44" rx="4"/>
+<text class="tier" x="10" y="319">Silicon</text>
+<text x="10" y="335">L8</text>
+<rect class="chip " x="158" y="310" width="56" height="24" rx="12"/>
+<text class="ink" x="186" y="326" text-anchor="middle">NVIDIA</text>
+<rect class="chip " x="220" y="310" width="36" height="24" rx="12"/>
+<text class="ink" x="238" y="326" text-anchor="middle">AMD</text>
+<rect class="chip " x="262" y="310" width="82" height="24" rx="12"/>
+<text class="ink" x="303" y="326" text-anchor="middle">Google TPU</text>
+<rect class="chip " x="350" y="310" width="108" height="24" rx="12"/>
+<text class="ink" x="404" y="326" text-anchor="middle">Microsoft Maia</text>
+<rect class="chip " x="464" y="310" width="69" height="24" rx="12"/>
+<text class="ink" x="498" y="326" text-anchor="middle">Broadcom</text>
+<rect class="aws" x="606" y="310" width="69" height="24" rx="12"/>
+<text class="ink" x="640" y="326" text-anchor="middle">Trainium</text>
+<rect class="aws" x="681" y="310" width="69" height="24" rx="12"/>
+<text class="ink" x="716" y="326" text-anchor="middle">Graviton</text>
+<rect class="chip f" x="0" y="358" width="22" height="12" rx="6"/><text x="28" y="368">closed frontier</text>
+<rect class="chip o" x="140" y="358" width="22" height="12" rx="6"/><text x="168" y="368">open weights</text>
+<circle class="stake" cx="276" cy="364" r="5"/><text x="286" y="368">Amazon holds a stake</text>
+<text x="760" y="368" text-anchor="end">↑ capability flows up · money flows down ↓</text>
+</svg>
+          </div>
+          <p class="cap">All three big clouds now sell something in every tier. The difference is the frontier row: only Google sells a leading frontier model of its own, Gemini. AWS's own models (Nova and the open-weight <a href="#trends">Ergo</a>) sit in the low-cost tier, so AWS fills its frontier row with other labs' models, and owns part of the two biggest. <a href="#aws">Day 18</a> maps every AWS service onto the eight layers.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>2 · Five numbers</h3>
+          <div class="kv-eq" aria-label="Enterprise AI deployment spend reached 176.8 billion dollars in 2026; three frontier labs captured 69% of it; Anthropic and OpenAI take 86% of enterprise LLM API spend; Amazon has invested or committed 63 billion dollars in those two labs; open-weight models carried 78% of OpenRouter tokens by late November 2026">
+            <div class="kv-tile"><span class="n">$176.8B</span><span class="u">enterprise AI deployment spend, 2026 (5.4× in a year)</span></div>
+            <div class="kv-tile"><span class="n">69%</span><span class="u">of it to three labs: Anthropic, OpenAI, Google</span></div>
+            <div class="kv-tile"><span class="n">86%</span><span class="u">of enterprise API spend: Anthropic + OpenAI</span></div>
+            <div class="kv-tile res"><span class="n">$63B</span><span class="u">Amazon's stakes in those two (invested or committed)</span></div>
+            <div class="kv-tile"><span class="n">78%</span><span class="u">of OpenRouter tokens on open-weight models</span></div>
+          </div>
+          <p class="cap">The first three figures are from Menlo Ventures' survey of about 400 US enterprise decision-makers; Menlo is an investor in Anthropic and OpenRouter. The $63B is $13B invested in Anthropic plus $50B committed to OpenAI, of which $35B depends on conditions being met.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>3 · The deal web: clouds own pieces of the labs that rent their chips</h3>
+          <div class="kv-svg ls-svg">
+<svg viewBox="0 0 760 300" role="img" aria-label="The deal web between the three largest clouds and the three largest model labs. AWS is tied to both Anthropic and OpenAI by equity investments and long cloud commitments. Microsoft Azure is OpenAI's primary cloud and also holds a compute deal with Anthropic. Google Cloud supplies TPUs to Anthropic and owns Google DeepMind, maker of Gemini.">
+<text class="ttl" x="0" y="18">Clouds</text><text class="ttl" x="746" y="18" text-anchor="end">Model labs · share of enterprise API spend, 2026</text>
+<line class="e aws" x1="196" y1="62.0" x2="556" y2="62.0"/>
+<line class="e aws" x1="196" y1="62.0" x2="556" y2="152.0"/>
+<line class="e " x1="196" y1="152.0" x2="556" y2="152.0"/>
+<line class="e " x1="196" y1="152.0" x2="556" y2="62.0"/>
+<line class="e " x1="196" y1="242.0" x2="556" y2="62.0"/>
+<line class="e own" x1="196" y1="242.0" x2="556" y2="242.0"/>
+<circle class="bdg aws" cx="376" cy="62" r="11"/><text class="bn" x="376" y="66" text-anchor="middle">1</text>
+<circle class="bdg aws" cx="304" cy="89" r="11"/><text class="bn" x="304" y="93" text-anchor="middle">2</text>
+<circle class="bdg " cx="466" cy="152" r="11"/><text class="bn" x="466" y="156" text-anchor="middle">3</text>
+<circle class="bdg " cx="448" cy="89" r="11"/><text class="bn" x="448" y="93" text-anchor="middle">4</text>
+<circle class="bdg " cx="286" cy="197" r="11"/><text class="bn" x="286" y="201" text-anchor="middle">5</text>
+<circle class="bdg own" cx="376" cy="242" r="11"/><text class="bn" x="376" y="246" text-anchor="middle">6</text>
+<rect class="node aws" x="6" y="40" width="190" height="44" rx="5"/>
+<text class="nm" x="18" y="59">AWS</text><text x="18" y="75">Bedrock</text>
+<rect class="node" x="6" y="130" width="190" height="44" rx="5"/>
+<text class="nm" x="18" y="149">Microsoft Azure</text><text x="18" y="165">Foundry</text>
+<rect class="node" x="6" y="220" width="190" height="44" rx="5"/>
+<text class="nm" x="18" y="239">Google Cloud</text><text x="18" y="255">Agent Platform</text>
+<rect class="node" x="556" y="40" width="190" height="44" rx="5"/>
+<text class="nm" x="568" y="59">Anthropic</text><text x="568" y="75">Claude · 55% of API spend</text>
+<rect class="node" x="556" y="130" width="190" height="44" rx="5"/>
+<text class="nm" x="568" y="149">OpenAI</text><text x="568" y="165">GPT-6 · 31%</text>
+<rect class="node" x="556" y="220" width="190" height="44" rx="5"/>
+<text class="nm" x="568" y="239">Google DeepMind</text><text x="568" y="255">Gemini · 9%</text>
+<line class="e aws" x1="0" y1="290" x2="26" y2="290"/><text x="32" y="294">Amazon deal</text>
+<line class="e" x1="140" y1="290" x2="166" y2="290"/><text x="172" y="294">equity and/or compute deal</text>
+<line class="e own" x1="372" y1="290" x2="398" y2="290"/><text x="404" y="294">same company</text>
+</svg>
+          </div>
+          <div class="tbl">
+            <table class="ls-deals">
+              <thead><tr><th>#</th><th>Deal</th><th>Money in</th><th>Compute back</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><b>Amazon · Anthropic</b></td><td>$8B (2023–24) + $5B (Apr 2026) = $13B; up to $20B more on milestones</td><td>Anthropic: $100B+ on AWS over 10 years, up to 5 GW of Trainium. AWS stays its primary cloud and training partner.</td></tr>
+                <tr><td>2</td><td><b>Amazon · OpenAI</b></td><td>$50B (Feb 2026): $15B up front, $35B on conditions</td><td>OpenAI: adds $100B over 8 years to an earlier $38B AWS deal, including 2 GW of Trainium. GPT models, Codex and managed agents on Bedrock.</td></tr>
+                <tr><td>3</td><td><b>Microsoft · OpenAI</b></td><td>Major shareholder; licence to OpenAI models to 2032</td><td>Azure stays the primary cloud, with products first on Azure, but exclusivity ended on 27 April 2026.</td></tr>
+                <tr><td>4</td><td><b>Microsoft + NVIDIA · Anthropic</b></td><td>Both invest (Nov 2025)</td><td>Anthropic: $30B of Azure compute, up to 1 GW on NVIDIA Grace Blackwell and Vera Rubin.</td></tr>
+                <tr><td>5</td><td><b>Google · Anthropic</b></td><td>Long-standing investor</td><td>Up to 1M TPUs (Oct 2025), plus multiple GW of next-generation TPUs from 2027 (Apr 2026).</td></tr>
+                <tr><td>6</td><td><b>Google · Gemini</b></td><td>Same company</td><td>Google trains Gemini on its own TPUs, and among the big three only Google Cloud sells it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">The pattern repeats: a cloud invests in a lab, the lab promises to spend much of it back on that cloud's chips, and the cloud sells the lab's models to its customers. Anthropic now trains and serves on Trainium, TPUs and NVIDIA GPUs, so no single cloud controls its supply.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>4 · Which shelf carries which model</h3>
+          <div class="tbl">
+            <table class="ls-matrix">
+              <thead><tr><th>Model</th><th>Lab</th><th>AWS Bedrock</th><th>Microsoft Foundry</th><th>Google Cloud</th></tr></thead>
+              <tbody>
+                <tr><td><b>Claude Opus, Sonnet, Haiku 5.5</b></td><td>Anthropic</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td></tr>
+                <tr><td><b>Claude Mythos</b></td><td>Anthropic</td><td><span class="ls-dot pv" title="Gated preview"></span>Gated</td><td><span class="ls-dot pv" title="Gated preview"></span>Gated</td><td><span class="ls-dot no" title="Not listed"></span>—</td></tr>
+                <tr><td><b>GPT-6 Astra, 6.1 Sol, Luna</b></td><td>OpenAI</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot pv" title="Preview or gated"></span>Preview</td></tr>
+                <tr><td><b>Gemini 4</b></td><td>Google DeepMind</td><td><span class="ls-dot no" title="Not listed"></span>—</td><td><span class="ls-dot no" title="Not listed"></span>—</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td></tr>
+                <tr><td><b>Grok 4.7</b></td><td>xAI</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot pv" title="Preview or gated"></span>Preview</td></tr>
+                <tr><td><b>Muse Spark</b></td><td>Meta</td><td><span class="ls-dot no" title="Not listed"></span>—</td><td><span class="ls-dot no" title="Not listed"></span>—</td><td><span class="ls-dot pv" title="Preview or gated"></span>Preview</td></tr>
+                <tr><td><b>Kimi</b></td><td>Moonshot AI</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot pv" title="Preview or gated"></span>Preview</td><td><span class="ls-dot ga" title="Listed"></span>Listed</td></tr>
+                <tr><td><b>DeepSeek</b></td><td>DeepSeek</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot ga" title="Listed"></span>Listed</td><td><span class="ls-dot ga" title="Listed"></span>Listed</td></tr>
+                <tr><td><b>Mistral Large 3</b></td><td>Mistral AI</td><td><span class="ls-dot ga" title="Generally available"></span>GA</td><td><span class="ls-dot pv" title="Preview or gated"></span>Preview</td><td><span class="ls-dot no" title="Not listed"></span>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">Catalogue status on 21 October 2026. “—” means not listed, not necessarily unavailable. Three of the four leading closed families now reach at least two of the three clouds; Gemini is the exception, sold outside Google only through Oracle. So the model rarely decides the cloud any more. Data, identity and existing contracts usually do.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>5 · Two landscapes: one for dollars, one for tokens</h3>
+          <div class="kv-svg ls-svg ls-bars">
+<svg viewBox="0 0 740 256" role="img" aria-label="Dollars and tokens tell different stories. Enterprise LLM API spend in 2026: Anthropic 55%, OpenAI 31%, Google 9%, everyone else 5%. Open-source models carry 19% of enterprise tokens but 4% of spend. On OpenRouter, open-weight models carried 78% of tokens by late November 2026.">
+<text class="ttl" x="0" y="18">Where the dollars go</text>
+<text class="nm" x="0" y="46">Enterprise API spend</text><text x="0" y="61">Menlo, 2026</text>
+<rect class="sg a" x="210.0" y="34" width="286.0" height="28"/>
+<text class="lbw" x="216.0" y="52">Anthropic 55%</text>
+<rect class="sg b" x="496.0" y="34" width="161.2" height="28"/>
+<text class="lb" x="502.0" y="52">OpenAI 31%</text>
+<rect class="sg c" x="657.2" y="34" width="46.8" height="28"/>
+<text class="lb" x="663.2" y="52">9%</text>
+<rect class="sg d" x="704.0" y="34" width="26.0" height="28"/>
+<text x="736" y="84" text-anchor="end">Google 9% · everyone else 5%</text>
+<text class="ttl" x="0" y="124">Where the tokens go</text>
+<text class="nm" x="0" y="152">Enterprise tokens</text><text x="0" y="167">open-source share</text>
+<rect class="sg o" x="210.0" y="140" width="98.8" height="28"/>
+<text class="lbw" x="216.0" y="158">19%</text>
+<rect class="sg k" x="308.8" y="140" width="421.2" height="28"/>
+<text class="lb" x="314.8" y="158">closed models 81%</text>
+<text class="nm" x="0" y="188">Enterprise spend</text><text x="0" y="203">open-source share</text>
+<rect class="sg o" x="210.0" y="176" width="20.8" height="28"/>
+<rect class="sg k" x="230.8" y="176" width="499.2" height="28"/>
+<text class="lb" x="237" y="194">4%</text><text class="lb" x="271" y="194">closed models 96%</text>
+<text class="nm" x="0" y="224">OpenRouter tokens</text><text x="0" y="239">late Nov 2026</text>
+<rect class="sg o" x="210.0" y="212" width="405.6" height="28"/>
+<text class="lbw" x="216.0" y="230">open weights 78%</text>
+<rect class="sg k" x="615.6" y="212" width="114.4" height="28"/>
+<text class="lb" x="621.6" y="230">22%</text>
+</svg>
+          </div>
+          <p class="cap">Money concentrates at the closed frontier while volume spreads to open weights, mostly from Chinese labs (83% of OpenRouter's open-weight traffic across 2026). Teams send high-volume, repeatable work to cheap open models and keep judgment-heavy work on frontier models. OpenRouter skews towards developers and agents, so treat its share as a signal, not the whole market.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>6 · Where AWS fits, tier by tier</h3>
+          <div class="tbl">
+            <table class="ls-fit">
+              <thead><tr><th>Tier</th><th>AWS plays as</th><th>Strength</th><th>Gap to watch</th></tr></thead>
+              <tbody>
+                <tr><td>Silicon</td><td>Trainium, Graviton (and NVIDIA in EC2)</td><td>Both top labs have committed to Trainium: up to 5 GW for Anthropic, 2 GW for OpenAI</td><td>NVIDIA still takes most accelerator revenue</td></tr>
+                <tr><td>Cloud &amp; compute</td><td>The largest cloud</td><td>Scale: 26% of the cloud market in Q3 2026</td><td>Slowest of the three to grow (<a href="#aws">see Day 18</a>)</td></tr>
+                <tr><td>Model labs</td><td>Nova, open-weight Ergo; investor in Anthropic and OpenAI</td><td>A low-cost first-party tier plus stakes in the two leaders</td><td>No first-party frontier model</td></tr>
+                <tr><td>Model platform</td><td>Bedrock, AgentCore</td><td>Claude, GPT-6, Grok and open-weight models behind one API, including OpenAI-compatible endpoints</td><td>No Gemini</td></tr>
+                <tr><td>Apps &amp; agents</td><td>Kiro, Amazon Q, Connect</td><td>Built into accounts AWS customers already have</td><td>Claude Code and Codex hold 70% of coding spend, though both can run on Bedrock</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cap">AWS's position in one line: be the neutral shelf and the landlord, and own part of the best-selling tenants.</p>
+        </div>
+
+        <div class="kv-panel">
+          <h3>7 · Design rules</h3>
+          <div class="id-rules">
+            <div class="id-rule"><strong>Pick the shelf by where the data lives</strong><span>The leading closed models now reach at least two clouds. Choose the cloud for data, identity and audit, then pick models from its shelf.</span></div>
+            <div class="id-rule"><strong>Route by value, not by vendor</strong><span>Send bulk, repeatable tokens to open-weight models and judgment-heavy work to frontier ones (<a href="#orchestration">router pattern</a>).</span></div>
+            <div class="id-rule"><strong>Keep a second lab ready</strong><span>Google's share of API spend fell from 21% to 9% in one year. Keep prompts and evals portable and switch behind one interface.</span></div>
+            <div class="id-rule"><strong>Read the deal web as supply risk</strong><span>Model capacity follows chip and compute deals. Check regions, quotas and preview status before you commit.</span></div>
+            <div class="id-rule"><strong>Price open weights per task</strong><span>Open is not always cheaper: on OpenRouter in October, Kimi K3 averaged $0.66 per million tokens, more than GPT-6.1 Sol at $0.53.</span></div>
+            <div class="id-rule"><strong>Know your landlord's incentives</strong><span>A cloud with a stake in a lab will promote that lab. Choose on your own <a href="#adapt">eval set</a>.</span></div>
+          </div>
+          <span class="kv-note">Sources: Menlo Ventures, “2026: The State of Enterprise AI” (3 Nov 2026; Menlo is an investor in Anthropic and OpenRouter); Amazon and OpenAI, “OpenAI and Amazon announce strategic partnership” (27 Feb 2026); OpenAI, “OpenAI models, Codex, and Managed Agents come to AWS” (28 Apr 2026); TechCrunch, “Anthropic takes $5B from Amazon and pledges $100B in cloud spending in return” (20 Apr 2026); Microsoft, “Microsoft, NVIDIA and Anthropic announce strategic partnerships” (18 Nov 2025); Anthropic, “Anthropic expands partnership with Google and Broadcom” (6 Apr 2026); The Register and Windows Central on the revised Microsoft–OpenAI agreement (27 Apr 2026); Digital Applied, “GPT, Claude, Gemini: which cloud sells which model” (22 Oct 2026); Oracle, OCI Generative AI and Google Gemini; Google Cloud, “Introducing Gemini Enterprise Agent Platform” (22 Apr 2026); OpenRouter data via Crypto Briefing and i-scoop, “OpenRouter State of AI 2026” (Nov 2026); Tom's Hardware, custom AI ASICs (May 2026); CRN / Synergy Research, cloud share Q3 2026. Amazon's OpenAI commitment includes $35B that depends on conditions.</span>
         </div>
       </section>
 
@@ -2521,6 +2829,16 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 <script>
 /* Daily notes: add a new object at the TOP of this list each day. Newest first. */
 const NOTES = [
+  {
+    date: "2026-12-11",
+    title: "Landscape map: who sells each layer, and why Amazon backs both leading labs",
+    layer: "Whole stack",
+    body: [
+      "Day 19 zooms out from one cloud to the whole AI landscape: the same eight layers seen as a market of companies. Six tiers sell to each other: silicon (NVIDIA, TPUs, Trainium), cloud and compute, frontier labs (Anthropic, OpenAI, Google DeepMind, xAI, Meta), open-weight labs (DeepSeek, Qwen, Kimi, Z.ai, Mistral), model platforms (Bedrock, Microsoft Foundry, Google's Gemini Enterprise Agent Platform) and apps and agents. AWS, Microsoft and Google each sell something in every tier, but only Google has a leading frontier model of its own.",
+      "The money is concentrated: Anthropic and OpenAI take 86% of enterprise LLM API spend, and Amazon has invested or committed $63 billion across the two of them, while both have committed to Trainium. The tokens are not: open-weight models carried 78% of OpenRouter tokens by late November, yet open-source models took only 4% of enterprise spend in Menlo's survey. I've added a landscape-map section with the six-tier map, five numbers, the deal web between clouds and labs, which cloud sells which model, dollars versus tokens, where AWS fits tier by tier, and six design rules."
+    ],
+    takeaway: "Choose the cloud for your data, identity and audit, then choose models from its shelf. Route bulk tokens to open weights and judgment to frontier models, and keep a second lab ready to switch to."
+  },
   {
     date: "2026-12-08",
     title: "Platform watch: AWS is the biggest cloud in AI, but no longer the fastest",
